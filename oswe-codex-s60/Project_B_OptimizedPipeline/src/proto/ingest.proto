@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package ingest;
+
+message IngestRequest {
+  bytes chunk = 1;
+}
+
+message IngestResponse {
+  uint64 rows_inserted = 1;
+  double duration_ms = 2;
+  double cpu_percent = 3;
+  double sqlite_lock_wait_ms = 4;
+  repeated string errors = 5;
+}
+
+service IngestService {
+  rpc IngestCSV(stream IngestRequest) returns (IngestResponse);
+}
