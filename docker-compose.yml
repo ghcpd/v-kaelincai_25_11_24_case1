@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  baseline:
+    build:
+      context: ./Project_A_BaselinePipeline
+      dockerfile: Dockerfile
+    container_name: baseline_pipeline
+    volumes:
+      - ./Project_A_BaselinePipeline/results:/app/results
+      - ./Project_A_BaselinePipeline/logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  optimized:
+    build:
+      context: ./Project_B_OptimizedPipeline
+      dockerfile: Dockerfile
+    container_name: optimized_pipeline
+    ports:
+      - "8000:8000"
+      - "50051:50051"
+    volumes:
+      - ./Project_B_OptimizedPipeline/results:/app/results
+      - ./Project_B_OptimizedPipeline/logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1

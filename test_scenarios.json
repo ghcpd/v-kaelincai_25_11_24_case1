@@ -1,0 +1,200 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1_normal_load",
+      "name": "Normal Load - Steady 5MB CSV Ingestion",
+      "description": "Validates baseline performance under normal operational load with well-formed CSV files",
+      "test_type": "performance",
+      "load_profile": {
+        "requests_per_minute": 60,
+        "duration_seconds": 30,
+        "file_size_mb": 5,
+        "concurrent_users": 10
+      },
+      "csv_characteristics": {
+        "rows": 50000,
+        "columns": 20,
+        "schema_valid": true,
+        "malformed_rows": 0,
+        "data_types": ["string", "integer", "float", "date"]
+      },
+      "expected_baseline": {
+        "p50_latency_ms": 1800,
+        "p95_latency_ms": 4000,
+        "throughput_rps": 1.0,
+        "cpu_util_percent": 85,
+        "sqlite_lock_ms": 200,
+        "success_rate": 100
+      },
+      "expected_optimized": {
+        "p50_latency_ms": 400,
+        "p95_latency_ms": 800,
+        "throughput_rps": 10.0,
+        "cpu_util_percent": 50,
+        "sqlite_lock_ms": 20,
+        "success_rate": 100
+      },
+      "edge_case_flags": []
+    },
+    {
+      "id": "scenario_2_burst_load",
+      "name": "Burst Load - 600 RPM Traffic Spike",
+      "description": "Simulates traffic spike to evaluate queue handling and resource management under stress",
+      "test_type": "stress",
+      "load_profile": {
+        "requests_per_minute": 600,
+        "duration_seconds": 60,
+        "file_size_mb": 5,
+        "concurrent_users": 100
+      },
+      "csv_characteristics": {
+        "rows": 50000,
+        "columns": 20,
+        "schema_valid": true,
+        "malformed_rows": 0,
+        "data_types": ["string", "integer", "float", "date"]
+      },
+      "expected_baseline": {
+        "p50_latency_ms": 3500,
+        "p95_latency_ms": 8000,
+        "throughput_rps": 0.5,
+        "cpu_util_percent": 95,
+        "sqlite_lock_ms": 500,
+        "success_rate": 60
+      },
+      "expected_optimized": {
+        "p50_latency_ms": 600,
+        "p95_latency_ms": 1200,
+        "throughput_rps": 10.0,
+        "cpu_util_percent": 65,
+        "sqlite_lock_ms": 30,
+        "success_rate": 100
+      },
+      "edge_case_flags": ["high_concurrency", "queue_depth"]
+    },
+    {
+      "id": "scenario_3_malformed_csv",
+      "name": "Malformed CSV - Schema Violations & Corrupted Data",
+      "description": "Tests resilience against malformed CSVs with missing headers, wrong delimiters, corrupted rows",
+      "test_type": "edge_case",
+      "load_profile": {
+        "requests_per_minute": 30,
+        "duration_seconds": 20,
+        "file_size_mb": 5,
+        "concurrent_users": 5
+      },
+      "csv_characteristics": {
+        "rows": 50000,
+        "columns": 20,
+        "schema_valid": false,
+        "malformed_rows": 5000,
+        "data_types": ["string", "integer", "float", "date"],
+        "issues": ["missing_headers", "wrong_delimiter", "truncated_rows", "extra_columns"]
+      },
+      "expected_baseline": {
+        "p50_latency_ms": 2000,
+        "p95_latency_ms": 5000,
+        "throughput_rps": 0.5,
+        "cpu_util_percent": 80,
+        "sqlite_lock_ms": 150,
+        "success_rate": 40,
+        "error_types": ["pandas_parse_error", "schema_mismatch", "type_conversion_error"]
+      },
+      "expected_optimized": {
+        "p50_latency_ms": 500,
+        "p95_latency_ms": 1000,
+        "throughput_rps": 2.0,
+        "cpu_util_percent": 55,
+        "sqlite_lock_ms": 25,
+        "success_rate": 90,
+        "error_handling": ["graceful_skip", "partial_ingest", "error_reporting"]
+      },
+      "edge_case_flags": ["malformed_input", "schema_violation", "data_corruption"]
+    },
+    {
+      "id": "scenario_4_mixed_type_payload",
+      "name": "Mixed Type Payload - Non-String & Binary Data",
+      "description": "Validates handling of non-text payloads, binary data, deeply nested JSON, and type coercion",
+      "test_type": "edge_case",
+      "load_profile": {
+        "requests_per_minute": 40,
+        "duration_seconds": 25,
+        "file_size_mb": 5,
+        "concurrent_users": 8
+      },
+      "csv_characteristics": {
+        "rows": 50000,
+        "columns": 20,
+        "schema_valid": true,
+        "malformed_rows": 1000,
+        "data_types": ["string", "integer", "float", "date", "json", "binary", "null"],
+        "issues": ["binary_blob", "nested_json", "null_values", "mixed_encoding"]
+      },
+      "expected_baseline": {
+        "p50_latency_ms": 2200,
+        "p95_latency_ms": 5500,
+        "throughput_rps": 0.6,
+        "cpu_util_percent": 88,
+        "sqlite_lock_ms": 180,
+        "success_rate": 50,
+        "error_types": ["encoding_error", "type_error", "json_parse_error"]
+      },
+      "expected_optimized": {
+        "p50_latency_ms": 550,
+        "p95_latency_ms": 1100,
+        "throughput_rps": 3.0,
+        "cpu_util_percent": 58,
+        "sqlite_lock_ms": 28,
+        "success_rate": 95,
+        "error_handling": ["type_coercion", "encoding_detection", "safe_fallback"]
+      },
+      "edge_case_flags": ["non_string_payload", "binary_data", "nested_structures", "encoding_issues"]
+    },
+    {
+      "id": "scenario_5_nested_transformation",
+      "name": "Nested Transformation Stress - Complex Aggregations",
+      "description": "Tests deeply nested code paths with complex aggregations, joins, and multi-stage transformations",
+      "test_type": "stress",
+      "load_profile": {
+        "requests_per_minute": 50,
+        "duration_seconds": 40,
+        "file_size_mb": 5,
+        "concurrent_users": 12
+      },
+      "csv_characteristics": {
+        "rows": 50000,
+        "columns": 30,
+        "schema_valid": true,
+        "malformed_rows": 0,
+        "data_types": ["string", "integer", "float", "date"],
+        "transformations": ["groupby", "pivot", "join", "window_function", "aggregation"]
+      },
+      "expected_baseline": {
+        "p50_latency_ms": 3000,
+        "p95_latency_ms": 7000,
+        "throughput_rps": 0.4,
+        "cpu_util_percent": 92,
+        "sqlite_lock_ms": 300,
+        "success_rate": 70,
+        "memory_mb": 800
+      },
+      "expected_optimized": {
+        "p50_latency_ms": 700,
+        "p95_latency_ms": 1400,
+        "throughput_rps": 5.0,
+        "cpu_util_percent": 62,
+        "sqlite_lock_ms": 35,
+        "success_rate": 100,
+        "memory_mb": 400
+      },
+      "edge_case_flags": ["complex_nested_paths", "memory_intensive", "cpu_intensive"]
+    }
+  ],
+  "global_settings": {
+    "timeout_seconds": 120,
+    "retry_attempts": 3,
+    "log_level": "INFO",
+    "metrics_collection_interval_ms": 100,
+    "report_format": ["json", "markdown", "csv"]
+  }
+}
