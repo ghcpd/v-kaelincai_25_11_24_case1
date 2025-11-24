@@ -1,0 +1,41 @@
+{
+  "timestamp": 1763975024.1659489,
+  "project": "Project_B_Optimized",
+  "scenarios": [
+    {
+      "status": "success",
+      "successful_records": 50000,
+      "failed_records": 0,
+      "total_time_ms": 1007.080078125,
+      "ingest_time_ms": 952.7950286865234,
+      "aggregation_time_ms": 50.67920684814453,
+      "aggregation": {
+        "total_records": 50000,
+        "unique_users": 9933,
+        "average_value": 499.69,
+        "timestamp_range": {
+          "min": "2025-11-24T16:03:44.165948",
+          "max": "2025-11-25T05:57:03.165948"
+        },
+        "events_by_type": {
+          "click": 8388,
+          "login": 8246,
+          "logout": 8419,
+          "purchase": 8211,
+          "submit": 8322,
+          "view": 8414
+        }
+      },
+      "total_records": 50000,
+      "queue_depth": 0,
+      "optimization_flags": {
+        "streaming_used": true,
+        "batch_size": 1000,
+        "batched_inserts": true,
+        "parallel_workers": 2
+      },
+      "scenario_id": "normal_load",
+      "scenario_name": "Normal Load - 100 requests at 10 rps"
+    }
+  ]
+}

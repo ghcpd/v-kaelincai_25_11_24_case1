@@ -1,0 +1,273 @@
+{
+  "timestamp": 1763973925.633007,
+  "project": "Project_B_Optimized",
+  "scenarios": [
+    {
+      "scenario_id": "normal_load",
+      "scenario_name": "Normal Load - 100 requests at 10 rps",
+      "metrics": {
+        "duration_seconds": 51.5088210105896,
+        "request_count": 100,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 275.2382755279541,
+          "max": 568.0253505706787,
+          "mean": 349.5926809310913,
+          "p50": 344.6388244628906,
+          "p95": 428.62796783447266,
+          "p99": 568.0253505706787
+        },
+        "throughput_rps": 1.941415043831836,
+        "cpu_util_percent": {
+          "mean": 1.429,
+          "max": 16.8
+        },
+        "memory_mb": {
+          "mean": 43.5561328125,
+          "max": 60.1328125
+        },
+        "sqlite_lock_ms": {
+          "total": 0,
+          "mean": 0,
+          "max": 0
+        },
+        "errors": [],
+        "optimization_metrics": {
+          "streaming_used": true,
+          "batched_inserts": true,
+          "parallel_workers": 2,
+          "cache_enabled": true
+        }
+      },
+      "expected_behavior": {
+        "status": "success",
+        "max_latency_ms": 2000,
+        "min_throughput_rps": 8,
+        "cpu_util_max": 65,
+        "sqlite_lock_ms_max": 500,
+        "error_rate": 0.0
+      },
+      "validations": {
+        "status": "pass",
+        "latency_check": "pass",
+        "throughput_check": "fail",
+        "cpu_check": "pass"
+      }
+    },
+    {
+      "scenario_id": "burst_load",
+      "scenario_name": "Burst Load - 300 requests at 60 rps for 5 seconds",
+      "metrics": {
+        "duration_seconds": 157.14016199111938,
+        "request_count": 300,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 261.2030506134033,
+          "max": 1379.37593460083,
+          "mean": 398.44149986902875,
+          "p50": 336.0161781311035,
+          "p95": 655.6873321533203,
+          "p99": 1018.4206962585449
+        },
+        "throughput_rps": 1.909123652405005,
+        "cpu_util_percent": {
+          "mean": 1.0816666666666668,
+          "max": 16.8
+        },
+        "memory_mb": {
+          "mean": 47.69708333333333,
+          "max": 61.45703125
+        },
+        "sqlite_lock_ms": {
+          "total": 0,
+          "mean": 0,
+          "max": 0
+        },
+        "errors": [],
+        "optimization_metrics": {
+          "streaming_used": true,
+          "batched_inserts": true,
+          "parallel_workers": 2,
+          "cache_enabled": true
+        }
+      },
+      "expected_behavior": {
+        "status": "success_with_queue_backlog",
+        "max_latency_ms": 4000,
+        "min_throughput_rps": 50,
+        "cpu_util_max": 70,
+        "sqlite_lock_ms_max": 2000,
+        "error_rate": 0.0
+      },
+      "validations": {
+        "status": "pass",
+        "latency_check": "pass",
+        "throughput_check": "fail",
+        "cpu_check": "pass"
+      }
+    },
+    {
+      "scenario_id": "malformed_csv",
+      "scenario_name": "Malformed CSV - Missing fields, invalid types",
+      "metrics": {
+        "duration_seconds": 29.54778289794922,
+        "request_count": 50,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 271.8935012817383,
+          "max": 1228.0418872833252,
+          "mean": 374.4216823577881,
+          "p50": 346.62747383117676,
+          "p95": 468.1713581085205,
+          "p99": 1228.0418872833252
+        },
+        "throughput_rps": 1.6921743391945079,
+        "cpu_util_percent": {
+          "mean": 0.9540000000000001,
+          "max": 16.8
+        },
+        "memory_mb": {
+          "mean": 53.67140625,
+          "max": 58.3515625
+        },
+        "sqlite_lock_ms": {
+          "total": 0,
+          "mean": 0,
+          "max": 0
+        },
+        "errors": [],
+        "optimization_metrics": {
+          "streaming_used": true,
+          "batched_inserts": true,
+          "parallel_workers": 2,
+          "cache_enabled": true
+        }
+      },
+      "expected_behavior": {
+        "status": "partial_success_with_errors",
+        "max_latency_ms": 3000,
+        "error_rate": 0.15,
+        "graceful_degradation": true,
+        "error_log_entries_min": 5
+      },
+      "validations": {
+        "status": "pass",
+        "latency_check": "pass",
+        "throughput_check": "fail",
+        "cpu_check": "pass"
+      }
+    },
+    {
+      "scenario_id": "mixed_type_payload",
+      "scenario_name": "Mixed-Type Payload - Non-string fields, nested structures",
+      "metrics": {
+        "duration_seconds": 31.3885281085968,
+        "request_count": 50,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 300.8754253387451,
+          "max": 1345.4670906066895,
+          "mean": 403.4713649749756,
+          "p50": 343.8906669616699,
+          "p95": 710.5519771575928,
+          "p99": 1345.4670906066895
+        },
+        "throughput_rps": 1.5929386630367617,
+        "cpu_util_percent": {
+          "mean": 1.7740000000000002,
+          "max": 16.8
+        },
+        "memory_mb": {
+          "mean": 54.316171875,
+          "max": 63.8125
+        },
+        "sqlite_lock_ms": {
+          "total": 0,
+          "mean": 0,
+          "max": 0
+        },
+        "errors": [],
+        "optimization_metrics": {
+          "streaming_used": true,
+          "batched_inserts": true,
+          "parallel_workers": 2,
+          "cache_enabled": true
+        }
+      },
+      "expected_behavior": {
+        "status": "success_with_type_coercion",
+        "max_latency_ms": 2500,
+        "type_coercion_rate": 0.9,
+        "error_rate": 0.05
+      },
+      "validations": {
+        "status": "pass",
+        "latency_check": "pass",
+        "throughput_check": "fail",
+        "cpu_check": "pass"
+      }
+    },
+    {
+      "scenario_id": "nested_transform_stress",
+      "scenario_name": "Nested Transform Stress - Deep aggregation chains",
+      "metrics": {
+        "duration_seconds": 55.7520637512207,
+        "request_count": 100,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "min": 271.36731147766113,
+          "max": 1181.8878650665283,
+          "mean": 407.8358030319214,
+          "p50": 378.90028953552246,
+          "p95": 673.569917678833,
+          "p99": 1181.8878650665283
+        },
+        "throughput_rps": 1.7936555756254042,
+        "cpu_util_percent": {
+          "mean": 1.0290000000000001,
+          "max": 16.8
+        },
+        "memory_mb": {
+          "mean": 59.126953125,
+          "max": 62.5859375
+        },
+        "sqlite_lock_ms": {
+          "total": 0,
+          "mean": 0,
+          "max": 0
+        },
+        "errors": [],
+        "optimization_metrics": {
+          "streaming_used": true,
+          "batched_inserts": true,
+          "parallel_workers": 2,
+          "cache_enabled": true
+        }
+      },
+      "expected_behavior": {
+        "status": "success",
+        "max_latency_ms": 5000,
+        "min_throughput_rps": 15,
+        "cpu_util_max": 75,
+        "memory_peak_mb": 512
+      },
+      "validations": {
+        "status": "pass",
+        "latency_check": "pass",
+        "throughput_check": "fail",
+        "cpu_check": "pass"
+      }
+    }
+  ],
+  "summary": {
+    "total_scenarios": 5,
+    "passed_scenarios": 0,
+    "failed_scenarios": 5,
+    "pass_rate": 0.0
+  }
+}

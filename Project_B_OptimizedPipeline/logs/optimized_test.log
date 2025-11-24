@@ -1,0 +1,27 @@
+2025-11-24 16:45:25,617 - optimized_test - INFO - ================================================================================
+2025-11-24 16:45:25,617 - optimized_test - INFO - PROJECT B: OPTIMIZED PIPELINE TEST RUNNER
+2025-11-24 16:45:25,617 - optimized_test - INFO - ================================================================================
+2025-11-24 16:45:25,636 - optimized_test - INFO - Starting scenario: normal_load (100 requests @ 10 rps)
+2025-11-24 16:46:17,145 - optimized_test - INFO - Scenario normal_load completed: 100 requests, P95 latency: 428.63ms, throughput: 1.94 rps
+2025-11-24 16:46:17,166 - optimized_test - INFO - Starting scenario: burst_load (300 requests @ 60 rps)
+2025-11-24 16:47:08,594 - optimized_test - INFO - ================================================================================
+2025-11-24 16:47:08,594 - optimized_test - INFO - PROJECT B: OPTIMIZED PIPELINE TEST RUNNER
+2025-11-24 16:47:08,594 - optimized_test - INFO - ================================================================================
+2025-11-24 16:47:08,634 - optimized_test - INFO - Starting scenario: normal_load (100 requests @ 10 rps)
+2025-11-24 16:48:12,845 - optimized_test - INFO - Scenario normal_load completed: 100 requests, P95 latency: 770.30ms, throughput: 1.56 rps
+2025-11-24 16:48:12,866 - optimized_test - INFO - Starting scenario: burst_load (300 requests @ 60 rps)
+2025-11-24 16:48:54,306 - optimized_test - INFO - Scenario burst_load completed: 300 requests, P95 latency: 655.69ms, throughput: 1.91 rps
+2025-11-24 16:48:54,332 - optimized_test - INFO - Starting scenario: malformed_csv (50 requests @ 5 rps)
+2025-11-24 16:49:23,879 - optimized_test - INFO - Scenario malformed_csv completed: 50 requests, P95 latency: 468.17ms, throughput: 1.69 rps
+2025-11-24 16:49:23,903 - optimized_test - INFO - Starting scenario: mixed_type_payload (50 requests @ 5 rps)
+2025-11-24 16:49:55,291 - optimized_test - INFO - Scenario mixed_type_payload completed: 50 requests, P95 latency: 710.55ms, throughput: 1.59 rps
+2025-11-24 16:49:55,323 - optimized_test - INFO - Starting scenario: nested_transform_stress (100 requests @ 20 rps)
+2025-11-24 16:50:51,075 - optimized_test - INFO - Scenario nested_transform_stress completed: 100 requests, P95 latency: 673.57ms, throughput: 1.79 rps
+2025-11-24 16:50:51,712 - optimized_test - INFO - 
+Test Results Summary:
+2025-11-24 16:50:51,712 - optimized_test - INFO - Total Scenarios: 5
+2025-11-24 16:50:51,712 - optimized_test - INFO - Passed: 0
+2025-11-24 16:50:51,712 - optimized_test - INFO - Failed: 5
+2025-11-24 16:50:51,712 - optimized_test - INFO - Pass Rate: 0.0%
+2025-11-24 16:50:51,712 - optimized_test - INFO - 
+Results saved to: D:\Downloads\kaelin\Claude-haiku-4.5\v-kaelincai_25_11_24_case1\Project_B_OptimizedPipeline\results\optimized_results.json
