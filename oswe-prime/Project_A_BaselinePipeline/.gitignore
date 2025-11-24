@@ -1,0 +1,38 @@
+# Node and Python caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/
+.mypy_cache/
+.pytest_cache/
+.eslintcache
+
+# Virtual env
+.venv/
+venv/
+ENV/
+
+# Logs and outputs
+logs/
+results/
+*.log
+*.tmp
+
+# Uploads and tmp content
+uploads/
+tmp.csv
+
+# Coverage/build
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local configs
+.env
+.env.*
+*.local

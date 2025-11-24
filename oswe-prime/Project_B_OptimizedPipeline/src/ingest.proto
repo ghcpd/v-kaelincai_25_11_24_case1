@@ -1,0 +1,15 @@
+syntax = "proto3";
+package ingest;
+
+service Ingest {
+  rpc StreamCsv(stream CsvReq) returns (CsvResp);
+}
+
+message CsvReq {
+  bytes chunk = 1;
+}
+
+message CsvResp {
+  string status = 1;
+  string details = 2;
+}
