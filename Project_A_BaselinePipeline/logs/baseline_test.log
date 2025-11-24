@@ -1,0 +1,4 @@
+2025-11-24 16:33:52,293 - baseline_test - INFO - ================================================================================
+2025-11-24 16:33:52,293 - baseline_test - INFO - PROJECT A: BASELINE PIPELINE TEST RUNNER
+2025-11-24 16:33:52,293 - baseline_test - INFO - ================================================================================
+2025-11-24 16:33:52,314 - baseline_test - INFO - Starting scenario: normal_load (100 requests @ 10 rps)

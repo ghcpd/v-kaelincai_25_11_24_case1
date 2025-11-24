@@ -1,0 +1,135 @@
+{
+  "scenarios": [
+    {
+      "id": "normal_load",
+      "name": "Normal Load - 100 requests at 10 rps",
+      "description": "Typical operational scenario with well-formed CSV uploads",
+      "num_requests": 100,
+      "rps": 10,
+      "csv_size_kb": 5000,
+      "rows_per_csv": 50000,
+      "data_quality": "clean",
+      "expected_behavior": {
+        "status": "success",
+        "max_latency_ms": 2000,
+        "min_throughput_rps": 8,
+        "cpu_util_max": 65,
+        "sqlite_lock_ms_max": 500,
+        "error_rate": 0.0
+      },
+      "validation": {
+        "check_streaming": true,
+        "check_batching": true,
+        "check_aggregation": true
+      }
+    },
+    {
+      "id": "burst_load",
+      "name": "Burst Load - 300 requests at 60 rps for 5 seconds",
+      "description": "High-volume spike scenario testing queue resilience",
+      "num_requests": 300,
+      "rps": 60,
+      "csv_size_kb": 5000,
+      "rows_per_csv": 50000,
+      "data_quality": "clean",
+      "expected_behavior": {
+        "status": "success_with_queue_backlog",
+        "max_latency_ms": 4000,
+        "min_throughput_rps": 50,
+        "cpu_util_max": 70,
+        "sqlite_lock_ms_max": 2000,
+        "error_rate": 0.0
+      },
+      "validation": {
+        "check_queue_depth": true,
+        "check_batching": true,
+        "check_lock_contention": true
+      }
+    },
+    {
+      "id": "malformed_csv",
+      "name": "Malformed CSV - Missing fields, invalid types",
+      "description": "Edge case: CSV with missing columns, inconsistent data types, malformed records",
+      "num_requests": 50,
+      "rps": 5,
+      "csv_size_kb": 5000,
+      "rows_per_csv": 50000,
+      "data_quality": "malformed",
+      "malformed_types": ["missing_columns", "invalid_types", "corrupted_rows", "mixed_delimiters"],
+      "expected_behavior": {
+        "status": "partial_success_with_errors",
+        "max_latency_ms": 3000,
+        "error_rate": 0.15,
+        "graceful_degradation": true,
+        "error_log_entries_min": 5
+      },
+      "validation": {
+        "check_error_handling": true,
+        "check_partial_ingestion": true,
+        "check_fallback": true
+      }
+    },
+    {
+      "id": "mixed_type_payload",
+      "name": "Mixed-Type Payload - Non-string fields, nested structures",
+      "description": "Challenge: handling binary data, nested JSON, complex types mixed with strings",
+      "num_requests": 50,
+      "rps": 5,
+      "csv_size_kb": 5000,
+      "rows_per_csv": 50000,
+      "data_quality": "mixed_types",
+      "payload_types": ["strings", "integers", "floats", "booleans", "dates", "nested_json", "binary"],
+      "expected_behavior": {
+        "status": "success_with_type_coercion",
+        "max_latency_ms": 2500,
+        "type_coercion_rate": 0.9,
+        "error_rate": 0.05
+      },
+      "validation": {
+        "check_type_handling": true,
+        "check_coercion_accuracy": true,
+        "check_serialization": true
+      }
+    },
+    {
+      "id": "nested_transform_stress",
+      "name": "Nested Transform Stress - Deep aggregation chains",
+      "description": "Extreme case: complex transformations with nested aggregations, window functions, cross-joins",
+      "num_requests": 100,
+      "rps": 20,
+      "csv_size_kb": 5000,
+      "rows_per_csv": 50000,
+      "data_quality": "clean",
+      "transform_depth": 5,
+      "aggregation_complexity": "high",
+      "expected_behavior": {
+        "status": "success",
+        "max_latency_ms": 5000,
+        "min_throughput_rps": 15,
+        "cpu_util_max": 75,
+        "memory_peak_mb": 512
+      },
+      "validation": {
+        "check_aggregation_correctness": true,
+        "check_memory_usage": true,
+        "check_computation_cache": true
+      }
+    }
+  ],
+  "common_validation_rules": {
+    "csv_headers": ["id", "timestamp", "user_id", "event_type", "value", "metadata"],
+    "required_fields": ["id", "timestamp", "user_id"],
+    "data_types": {
+      "id": "string",
+      "timestamp": "datetime",
+      "user_id": "integer",
+      "event_type": "string",
+      "value": "numeric",
+      "metadata": "string"
+    }
+  },
+  "metric_fields": {
+    "baseline": ["latency_ms", "throughput_rps", "cpu_util_percent", "memory_mb", "sqlite_lock_ms", "error_count", "p50_latency_ms", "p95_latency_ms", "p99_latency_ms"],
+    "optimized": ["latency_ms", "throughput_rps", "cpu_util_percent", "memory_mb", "sqlite_lock_ms", "error_count", "p50_latency_ms", "p95_latency_ms", "p99_latency_ms", "queue_depth", "worker_count", "grpc_connection_reuse"]
+  }
+}
