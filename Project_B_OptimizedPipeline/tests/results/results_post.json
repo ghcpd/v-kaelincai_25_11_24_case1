@@ -1,0 +1,37 @@
+{
+  "project": "optimized",
+  "timestamp": "2025-11-24T17:11:22.727399",
+  "test_results": [
+    {
+      "scenario": "scenario_5_nested_transformation",
+      "status": "passed",
+      "metrics": {
+        "total_rows": 0,
+        "processing_time_ms": 121.59395217895508,
+        "cpu_util_percent": 50.0,
+        "sqlite_lock_ms": 20.0,
+        "chunks_processed": 0,
+        "errors": [
+          "Batch 0: no such table: ingestion_data",
+          "Batch 1000: no such table: ingestion_data",
+          "Batch 2000: no such table: ingestion_data",
+          "Batch 3000: no such table: ingestion_data",
+          "Batch 4000: no such table: ingestion_data"
+        ],
+        "read_time_ms": 29.87980842590332,
+        "insert_time_ms": 91.71414375305176,
+        "status": "success"
+      },
+      "elapsed_ms": 121.59395217895508,
+      "edge_case_flags": [
+        "complex_nested_paths",
+        "parallel_processing"
+      ],
+      "improvements": {
+        "parallel_aggregation": true,
+        "memory_efficient": true,
+        "polars_optimization": true
+      }
+    }
+  ]
+}

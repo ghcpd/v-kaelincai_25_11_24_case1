@@ -1,0 +1,25 @@
+{
+  "demo_test": true,
+  "timestamp": "2025-11-24T17:07:32.978958",
+  "baseline": {
+    "scenario": "demo_test",
+    "latency_ms": 1850,
+    "cpu_util": 87,
+    "sqlite_lock_ms": 215,
+    "status": "simulated"
+  },
+  "optimized": {
+    "scenario": "demo_test",
+    "latency_ms": 425,
+    "cpu_util": 52,
+    "sqlite_lock_ms": 24,
+    "throughput_rps": 9.8,
+    "status": "simulated"
+  },
+  "improvements": {
+    "latency_reduction_pct": 77.02702702702703,
+    "cpu_reduction_pct": 35,
+    "lock_reduction_pct": 88.83720930232558,
+    "throughput_multiplier": 10.0
+  }
+}

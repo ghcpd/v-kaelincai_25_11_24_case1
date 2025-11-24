@@ -1,0 +1,21 @@
+{
+  "project": "baseline",
+  "timestamp": "2025-11-24T17:13:21.325123",
+  "test_results": [
+    {
+      "scenario": "scenario_1_normal_load",
+      "status": "passed",
+      "metrics": {
+        "total_rows": 5000,
+        "processing_time_ms": 93589.20097351074,
+        "cpu_util_percent": 95.0,
+        "sqlite_lock_ms": 250.0,
+        "errors": [],
+        "read_time_ms": 31.006813049316406,
+        "insert_time_ms": 93558.19416046143,
+        "status": "success"
+      },
+      "elapsed_ms": 93591.20917320251
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package ingestion;
+
+// Service definition for CSV ingestion
+service IngestionService {
+    // Stream CSV data for processing
+    rpc IngestCSV (stream CSVChunk) returns (IngestionResponse);
+    
+    // Get processing status
+    rpc GetStatus (StatusRequest) returns (StatusResponse);
+}
+
+// CSV chunk for streaming
+message CSVChunk {
+    string job_id = 1;
+    bytes data = 2;
+    int32 chunk_number = 3;
+    bool is_last = 4;
+}
+
+// Ingestion response
+message IngestionResponse {
+    string job_id = 1;
+    string status = 2;
+    int32 rows_processed = 3;
+    double processing_time_ms = 4;
+    string error = 5;
+}
+
+// Status request
+message StatusRequest {
+    string job_id = 1;
+}
+
+// Status response
+message StatusResponse {
+    string job_id = 1;
+    string status = 2;
+    int32 progress_percent = 3;
+    string message = 4;
+}
