@@ -1,0 +1,29 @@
+{
+  "scenarios": [
+    {
+      "name": "normal_load",
+      "description": "Single steady requests processing 5MB CSV",
+      "rows": 50000
+    },
+    {
+      "name": "burst_load",
+      "description": "Concurrent 4 requests to simulate burst",
+      "concurrency": 4
+    },
+    {
+      "name": "malformed_csv",
+      "description": "CSV with missing columns and non-numeric values",
+      "malformed": true
+    },
+    {
+      "name": "mixed_type_payload",
+      "description": "Non-text payloads embedded, fallback handling",
+      "mixed": true
+    },
+    {
+      "name": "nested_transform_stress",
+      "description": "Large CSV with complex grouping and nested joins",
+      "complex": true
+    }
+  ]
+}
