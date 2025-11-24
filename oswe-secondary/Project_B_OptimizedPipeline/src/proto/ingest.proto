@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package ingest;
+
+message Chunk {
+  bytes payload = 1;
+}
+
+message IngestResponse {
+  bool success = 1;
+  string json_summary = 2;
+}
+
+service IngestService {
+  rpc StreamIngest(stream Chunk) returns (IngestResponse);
+}

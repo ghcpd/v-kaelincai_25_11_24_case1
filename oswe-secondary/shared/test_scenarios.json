@@ -1,0 +1,37 @@
+{
+  "scenarios": [
+    {
+      "name": "normal_load",
+      "csv": {"size_bytes": 5000000, "rows": 5000},
+      "concurrency": 5,
+      "requests": 10
+    },
+    {
+      "name": "burst_load",
+      "csv": {"size_bytes": 5000000, "rows": 5000},
+      "concurrency": 20,
+      "requests": 60
+    },
+    {
+      "name": "malformed_csv",
+      "csv": {"size_bytes": 1024, "rows": 10},
+      "concurrency": 5,
+      "requests": 5,
+      "malformed": true
+    },
+    {
+      "name": "mixed_type_payload",
+      "csv": {"size_bytes": 200000, "rows": 1000},
+      "concurrency": 10,
+      "requests": 20,
+      "mixed_type": true
+    },
+    {
+      "name": "nested_transformation_stress",
+      "csv": {"size_bytes": 2000000, "rows": 2000},
+      "concurrency": 12,
+      "requests": 30,
+      "nested_transform": true
+    }
+  ]
+}
