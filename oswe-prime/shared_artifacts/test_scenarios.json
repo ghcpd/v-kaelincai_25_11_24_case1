@@ -1,0 +1,42 @@
+[
+  {
+    "id": "normal_load",
+    "description": "Single 5MB CSV file with valid schema: id,timestamp,value,dimensions(json)",
+    "requests": 50,
+    "concurrency": 5,
+    "csv_size_mb": 5,
+    "expected": {"status": "ok", "edge_case_flags": [], "max_latency_ms": 2000}
+  },
+  {
+    "id": "burst_load",
+    "description": "High burst of 600 requests/min (10 rps) over 1 minute",
+    "requests": 600,
+    "concurrency": 100,
+    "csv_size_mb": 1,
+    "expected": {"status": "ok", "p95_latency_ms": 4000}
+  },
+  {
+    "id": "malformed_csv",
+    "description": "CSV with a missing closing quote or bad lines",
+    "requests": 10,
+    "concurrency": 2,
+    "csv_size_mb": 0.1,
+    "expected": {"status": "error", "edge_case_flags": ["malformed_csv"]}
+  },
+  {
+    "id": "mixed_type_payload",
+    "description": "CSV where numeric columns sometimes contain text, and vice-versa",
+    "requests": 10,
+    "concurrency": 2,
+    "csv_size_mb": 0.5,
+    "expected": {"status": "ok_or_degrade", "edge_case_flags": ["mixed_type"]}
+  },
+  {
+    "id": "nested_transformation_stress",
+    "description": "CSV with nested JSON in a field; the pipeline parses nested fields and aggregates deeply",
+    "requests": 20,
+    "concurrency": 2,
+    "csv_size_mb": 2,
+    "expected": {"status": "ok", "edge_case_flags": ["nested_json_parse"]}
+  }
+]

@@ -1,0 +1,60 @@
+# OS/system
+Thumbs.db
+.DS_Store
+ehthumbs.db
+*.stackdump
+
+# IDE/editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.code-workspace
+
+# Node/Python caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/
+.mypy_cache/
+.pytest_cache/
+.eslintcache
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Logs & generated outputs
+logs/
+results/
+*.log
+*.tmp
+*.log.*
+
+# Build artifacts & packages
+dist/
+build/
+*.egg-info/
+*.tgz
+*.zip
+
+# Shared runtime/temp files
+tmp.csv
+uploads/
+
+# Local configs
+.env
+.env.*
+*.local
+
+# Shell history
+.history
+
+# Misc
+nohup.out
