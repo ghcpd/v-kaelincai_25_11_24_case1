@@ -1,0 +1,131 @@
+[
+  {
+    "id": "normal_load",
+    "description": "Nominal ingestion of 5MB CSVs at ~100 rps/minute with standard schema.",
+    "csv_size_mb": 5,
+    "requests_per_minute": 100,
+    "concurrency": 5,
+    "duration_seconds": 60,
+    "payload_type": "text/csv",
+    "edge_case_flags": [],
+    "expected_behavior": "Baseline likely passes but slower; optimized should complete well under latency targets.",
+    "baseline_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 4000,
+      "throughput_rps_min": 1.0,
+      "cpu_util_max": 90,
+      "sqlite_lock_ms_max": 500
+    },
+    "optimized_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 1200,
+      "throughput_rps_min": 3.0,
+      "cpu_util_max": 70,
+      "sqlite_lock_ms_max": 200
+    }
+  },
+  {
+    "id": "burst_load",
+    "description": "Burst ingestion at 600 requests/minute (10 rps) for 5MB CSVs.",
+    "csv_size_mb": 5,
+    "requests_per_minute": 600,
+    "concurrency": 20,
+    "duration_seconds": 60,
+    "payload_type": "text/csv",
+    "edge_case_flags": ["burst"],
+    "expected_behavior": "Baseline likely degrades (queueing, lock waits); optimized should maintain latency and throughput targets using async queue and batching.",
+    "baseline_expectations": {
+      "status": "warn",
+      "latency_ms_p95_max": 6000,
+      "throughput_rps_min": 5.0,
+      "cpu_util_max": 95,
+      "sqlite_lock_ms_max": 2000
+    },
+    "optimized_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 2000,
+      "throughput_rps_min": 8.0,
+      "cpu_util_max": 75,
+      "sqlite_lock_ms_max": 500
+    }
+  },
+  {
+    "id": "malformed_csv",
+    "description": "Malformed CSV rows (missing columns, bad quotes) and invalid schema fields.",
+    "csv_size_mb": 1,
+    "requests_per_minute": 60,
+    "concurrency": 3,
+    "duration_seconds": 30,
+    "payload_type": "text/csv",
+    "edge_case_flags": ["malformed", "schema"],
+    "expected_behavior": "Both pipelines should reject invalid rows safely; optimized must degrade gracefully and emit edge-case metrics.",
+    "baseline_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 4000,
+      "throughput_rps_min": 0.5,
+      "cpu_util_max": 80,
+      "sqlite_lock_ms_max": 500,
+      "errors_expected": true
+    },
+    "optimized_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 1500,
+      "throughput_rps_min": 1.5,
+      "cpu_util_max": 65,
+      "sqlite_lock_ms_max": 200,
+      "errors_expected": true
+    }
+  },
+  {
+    "id": "mixed_type_payload",
+    "description": "Non-text payloads (e.g., binary blobs) and mixed-type records to validate robustness.",
+    "csv_size_mb": 1,
+    "requests_per_minute": 40,
+    "concurrency": 2,
+    "duration_seconds": 30,
+    "payload_type": "application/octet-stream",
+    "edge_case_flags": ["non-text", "mixed-types"],
+    "expected_behavior": "Pipelines should validate content-type and reject/flag appropriately without crashing; optimized path should detect earlier (validation stage).",
+    "baseline_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 3000,
+      "throughput_rps_min": 0.5,
+      "cpu_util_max": 70,
+      "sqlite_lock_ms_max": 300,
+      "errors_expected": true
+    },
+    "optimized_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 1000,
+      "throughput_rps_min": 1.0,
+      "cpu_util_max": 60,
+      "sqlite_lock_ms_max": 200,
+      "errors_expected": true
+    }
+  },
+  {
+    "id": "nested_transformation_stress",
+    "description": "Deeply nested transformations and joins to stress aggregation accuracy and performance.",
+    "csv_size_mb": 5,
+    "requests_per_minute": 120,
+    "concurrency": 6,
+    "duration_seconds": 60,
+    "payload_type": "text/csv",
+    "edge_case_flags": ["nested-transform"],
+    "expected_behavior": "Baseline uses Pandas full-file; optimized uses polars lazy parallel aggregates; results must match within tolerance.",
+    "baseline_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 5000,
+      "throughput_rps_min": 1.0,
+      "cpu_util_max": 95,
+      "sqlite_lock_ms_max": 800
+    },
+    "optimized_expectations": {
+      "status": "pass",
+      "latency_ms_p95_max": 1800,
+      "throughput_rps_min": 3.5,
+      "cpu_util_max": 75,
+      "sqlite_lock_ms_max": 300
+    }
+  }
+]

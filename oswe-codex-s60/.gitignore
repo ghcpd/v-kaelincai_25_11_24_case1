@@ -1,0 +1,10 @@
+node_modules/
+.env
+*.pyc
+__pycache__/
+*.log
+*.sqlite
+*.db
+results/
+Project_A_BaselinePipeline/.venv/
+Project_B_OptimizedPipeline/.venv/
